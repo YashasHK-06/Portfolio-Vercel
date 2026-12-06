@@ -257,3 +257,39 @@ body,.site{cursor:auto}
 @media(min-width:1100px){.site .activity-columns{grid-template-columns:1fr 1fr}.site .activity-calendar{grid-template-rows:14px repeat(7,8px);grid-auto-columns:8px;gap:2px}.site .activity-day{width:8px;height:8px}}
 @media(max-width:1000px){.site .activity-columns{grid-template-columns:1fr}}
 @media(max-width:700px){.site .activity-section{padding-bottom:32px}.site .activity-card{padding:12px}.site .activity-heading{align-items:flex-start}.site .activity-range button{font-size:11px}}
+
+
+/* Solved problem breakdown */
+.site .activity-section{padding-top:0}
+.site .activity-card{display:flex;flex-direction:column}
+.site .activity-card .activity-title{margin-bottom:12px}
+.site .activity-card .activity-total{display:block;color:var(--ink)}
+.site .activity-solved{display:grid;grid-template-columns:100px minmax(0,1fr);gap:18px;align-items:center;padding:14px 0 17px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.site .solved-ring{width:96px;height:96px;position:relative;display:grid;place-items:center}
+.site .solved-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.site .solved-ring .ring-track{stroke:var(--border)}
+.site .solved-ring .ring-progress{stroke:var(--accent)}
+.site .solved-ring .ring-copy{display:flex;flex-direction:column;align-items:center;text-align:center}
+.site .ring-copy strong{font-size:25px;line-height:1;letter-spacing:-.045em}
+.site .ring-copy small{color:var(--sub);font-size:10px;margin-top:4px}
+.site .difficulty-list{display:grid;gap:9px;min-width:0}
+.site .difficulty-row{display:grid;grid-template-columns:1fr auto;gap:5px 10px;font-size:11px;color:var(--sub)}
+.site .difficulty-row strong{color:var(--ink);font-size:12px;white-space:nowrap;font-weight:700}
+.site .difficulty-track{grid-column:1/-1;height:4px;border-radius:5px;background:var(--wash);overflow:hidden}
+.site .difficulty-track span{display:block;height:100%;border-radius:5px}
+.site .difficulty-row.easy .difficulty-track span{background:#5b9f80}
+.site .difficulty-row.medium .difficulty-track span{background:#bd9852}
+.site .difficulty-row.hard .difficulty-track span{background:#b16b67}
+.site .activity-card .activity-scroll{margin-top:7px}
+.site .activity-day:hover,.site .activity-day:focus-visible{outline:1px solid var(--accent);outline-offset:1px}
+.site .activity-day:focus-visible{position:relative;z-index:1}
+.site .activity-date{display:block;font-size:10px;color:var(--sub);margin-top:8px}
+.site .activity-card .activity-status{font-size:10px;color:var(--sub);margin-top:auto;padding-top:10px;line-height:1.5}
+.site .activity-card .activity-total+small{display:block}
+.site .activity-unavailable{font-size:12px;color:var(--sub);line-height:1.6}
+.site .activity-section .activity-panel{padding-bottom:20px}
+.site .activity-card .activity-calendar{grid-auto-columns:8px;grid-template-rows:14px repeat(7,8px);gap:2px}
+.site .activity-card .activity-day{width:8px;height:8px}
+.site .activity-card .activity-calendar[data-range="60"]{grid-auto-columns:12px;grid-template-rows:14px repeat(7,12px);gap:4px}
+.site .activity-card .activity-calendar[data-range="60"] .activity-day{width:12px;height:12px}
+@media(max-width:420px){.site .activity-solved{grid-template-columns:80px minmax(0,1fr);gap:10px}.site .solved-ring{width:78px;height:78px}.site .ring-copy strong{font-size:21px}}
