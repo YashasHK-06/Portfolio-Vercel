@@ -342,3 +342,8 @@ body,.site{cursor:auto}
 }
 @media(max-width:1050px){.site .hero h1{font-size:clamp(46px,6.8vw,82px)}}
 @media(max-width:700px){.site .hero h1{font-size:clamp(46px,10vw,72px)}}
+
+/* Uppercase pixel headline */
+.site .hero h1{text-transform:uppercase;font-size:clamp(48px,6.2vw,90px);letter-spacing:-.035em}
+@media(max-width:1050px){.site .hero h1{font-size:clamp(40px,5.8vw,72px)}}
+@media(max-width:700px){.site .hero h1{font-size:clamp(36px,8.3vw,64px)}}
