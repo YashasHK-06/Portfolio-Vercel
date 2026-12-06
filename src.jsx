@@ -63,14 +63,6 @@ const projects = [
     icon: '◉', tone: 'pink',
     details: 'Interactive card generation',
     links: [['Live demo', 'https://pokemon-card-generation.vercel.app'], ['Source code', 'https://github.com/YashasHK-06/Pokemon-card-generation']]
-  },
-  {
-    num: '08', title: 'Portfolio Website', type: 'FRONTEND',
-    description: 'An earlier version of my personal portfolio showcasing my work, skills, and background.',
-    tags: ['React', 'Vite', 'JavaScript', 'CSS'],
-    icon: '◇', tone: 'teal',
-    details: 'Personal website · Responsive interface · Vercel deployment',
-    links: [['Live demo', 'https://portfolio-web-mu-silk-28.vercel.app'], ['Alternate deployment', 'https://portfolio-web-5h6c.vercel.app'], ['Source code', 'https://github.com/YashasHK-06/Portfolio-WEB']]
   }
 ];
 
@@ -275,7 +267,7 @@ function App() {
   const clock = useBengaluruClock();
   const filters = ['All', 'Full-stack', 'Frontend', 'AI', 'Live demos'];
   const orderedProjects = [...projects].sort((a, b) => {
-    const order = ['05', '01', '06', '03', '04', '07', '02', '08'];
+    const order = ['05', '01', '06', '03', '04', '07', '02'];
     return order.indexOf(a.num) - order.indexOf(b.num);
   });
   const visibleProjects = orderedProjects.filter(p => {
