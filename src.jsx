@@ -14,7 +14,8 @@ const projects = [
     description: 'A full-stack SEO platform for automated website audits and Google keyword rank tracking, turning website data into practical recommendations.',
     tags: ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Gemini AI'],
     icon: '◎', tone: 'purple',
-    details: 'Playwright + Browserbase scraping · JWT authentication · Daily rank updates with Node-Cron'
+    details: 'Playwright + Browserbase scraping · JWT authentication · Daily rank updates with Node-Cron',
+    links: [['Live demo', 'https://seo-rank-eight.vercel.app'], ['Backend API', 'https://seo-rank-server-mocha.vercel.app'], ['Source code', 'https://github.com/YashasHK-06/SEO-Rank']]
   },
   {
     num: '02', title: 'AI Fitness Tracker', type: 'AI / WEB APP',
@@ -28,14 +29,48 @@ const projects = [
     description: 'A responsive movie discovery platform with fast search, dynamic trending movies, and a polished browsing experience.',
     tags: ['React', 'Vite', 'Tailwind CSS', 'OMDb API', 'Appwrite'],
     icon: '▷', tone: 'pink',
-    details: 'Debounced search · Search popularity tracking · Async loading and error states'
+    details: 'Debounced search · Search popularity tracking · Async loading and error states',
+    links: [['Live demo', 'https://mood-flix-6wkp.vercel.app'], ['Source code', 'https://github.com/YashasHK-06/MoodFlix']]
   },
   {
     num: '04', title: 'React Chatbot', type: 'FULL-STACK',
     description: 'An interactive rule-based chatbot with a conversational interface, keyboard interactions, and useful utility-based responses.',
     tags: ['React', 'JavaScript', 'Node.js', 'Express.js'],
     icon: '⌘', tone: 'teal',
-    details: 'Dynamic messages · Auto-scrolling · Date, time, dice rolls and coin tosses'
+    details: 'Dynamic messages · Auto-scrolling · Date, time, dice rolls and coin tosses',
+    links: [['Live demo', 'https://chat-bot-indol-six.vercel.app'], ['Source code', 'https://github.com/YashasHK-06/ChatBot-ReactJS']]
+  },
+  {
+    num: '05', title: 'QueueFlow', type: 'FULL-STACK',
+    description: 'A queue management system for creating queues, managing tokens, and tracking service activity through a dashboard.',
+    tags: ['React', 'Vite', 'Node.js', 'Express', 'MongoDB', 'Recharts'],
+    icon: '≡', tone: 'blue',
+    details: 'JWT authentication · Token reordering and service management · Queue analytics',
+    links: [['Live demo', 'https://queue-management-frontend-eight.vercel.app'], ['Backend API', 'https://queue-management-backend-delta.vercel.app'], ['Source code', 'https://github.com/YashasHK-06/QueueManagement']]
+  },
+  {
+    num: '06', title: 'Endloops', type: 'FRONTEND / UI',
+    description: 'A responsive single-page website built for an internship assignment, presenting property management solutions and tools.',
+    tags: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion'],
+    icon: '∞', tone: 'purple',
+    details: 'Responsive layouts · Animated sections · Client-side contact form validation',
+    links: [['Live demo', 'https://endloops-one.vercel.app'], ['Source code', 'https://github.com/YashasHK-06/Endloops']]
+  },
+  {
+    num: '07', title: 'Pokémon Card Generator', type: 'FRONTEND',
+    description: 'A browser-based project that generates Pokémon cards on demand.',
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    icon: '◉', tone: 'pink',
+    details: 'Interactive card generation',
+    links: [['Live demo', 'https://pokemon-card-generation.vercel.app'], ['Source code', 'https://github.com/YashasHK-06/Pokemon-card-generation']]
+  },
+  {
+    num: '08', title: 'Portfolio Website', type: 'FRONTEND',
+    description: 'An earlier version of my personal portfolio showcasing my work, skills, and background.',
+    tags: ['React', 'Vite', 'JavaScript', 'CSS'],
+    icon: '◇', tone: 'teal',
+    details: 'Personal website · Responsive interface · Vercel deployment',
+    links: [['Live demo', 'https://portfolio-web-mu-silk-28.vercel.app'], ['Alternate deployment', 'https://portfolio-web-5h6c.vercel.app'], ['Source code', 'https://github.com/YashasHK-06/Portfolio-WEB']]
   }
 ];
 
@@ -273,8 +308,8 @@ function App() {
       </section>
 
       <section id="projects" className="section projects">
-        <div className="section-heading"><span className="section-number">02 / COMPLETED PROJECTS</span><div className="heading-line"><h2>Things I've <span className="gradient-text">built.</span></h2><div className="project-count"><strong>12+</strong><span>COMPLETED PROJECTS</span></div></div><p>Four projects from my resume. More experiments and code live on GitHub.</p></div>
-        <div className="project-grid">{projects.map(p => <article className={'project-card ' + p.tone} key={p.num}><div className="project-visual"><div className="visual-grid"/><div className="visual-orb"/><span className="project-symbol">{p.icon}</span><span className="visual-label">PROJECT / {p.num}</span></div><div className="project-content"><span className="project-type">{p.type}</span><h3>{p.title}</h3><p>{p.description}</p><div className="tags">{p.tags.map(t => <span key={t}>{t}</span>)}</div><div className="project-detail">{p.details}</div></div></article>)}</div>
+        <div className="section-heading"><span className="section-number">02 / COMPLETED PROJECTS</span><div className="heading-line"><h2>Things I've <span className="gradient-text">built.</span></h2><div className="project-count"><strong>12+</strong><span>COMPLETED PROJECTS</span></div></div><p>Selected projects, live demos, and source code. More experiments and repositories live on GitHub.</p></div>
+        <div className="project-grid">{projects.map(p => <article className={'project-card ' + p.tone} key={p.num}><div className="project-visual"><div className="visual-grid"/><div className="visual-orb"/><span className="project-symbol">{p.icon}</span><span className="visual-label">PROJECT / {p.num}</span></div><div className="project-content"><span className="project-type">{p.type}</span><h3>{p.title}</h3><p>{p.description}</p><div className="tags">{p.tags.map(t => <span key={t}>{t}</span>)}</div><div className="project-detail">{p.details}</div>{p.links && <div style={{ display: 'flex', flexWrap: 'wrap', columnGap: 18 }}>{p.links.map(([label, url]) => <a className="text-link" key={url} href={url} target="_blank" rel="noreferrer" aria-label={p.title + ': ' + label}>{label} <ArrowUpRight size={14}/></a>)}</div>}</div></article>)}</div>
         <div className="github-cta">Explore more of my work and repositories. <a href="https://github.com/YashasHK-06?tab=repositories" target="_blank" rel="noreferrer">View all repositories <ArrowUpRight size={16}/></a></div>
       </section>
 
