@@ -4,7 +4,7 @@ import {
   Github, Linkedin, Mail, ArrowUpRight, ArrowDown, Menu, X, Code2,
   Database, Layers3, Sparkles, MapPin, GraduationCap, Terminal,
   ArrowRight, Download, Sun, Moon, Clock3, Gamepad2, Play, RotateCcw,
-  Trophy, Zap, MousePointer2
+  Trophy, Zap, MousePointer2, LayoutGrid, List
 } from 'lucide-react';
 import './style.css';
 
@@ -268,35 +268,56 @@ function Games() {
 
 function App() {
   const [menu, setMenu] = useState(false);
-  const [light, setLight] = useState(false);
+  const [light, setLight] = useState(true);
+  const [category, setCategory] = useState('All');
+  const [query, setQuery] = useState('');
+  const [view, setView] = useState('grid');
   const clock = useBengaluruClock();
+  const filters = ['All', 'Full-stack', 'Frontend', 'AI', 'Live demos'];
+  const orderedProjects = [...projects].sort((a, b) => {
+    const order = ['05', '01', '06', '03', '04', '07', '02', '08'];
+    return order.indexOf(a.num) - order.indexOf(b.num);
+  });
+  const visibleProjects = orderedProjects.filter(p => {
+    const matchesCategory = category === 'All' ||
+      (category === 'Live demos' ? p.links?.some(([label]) => label === 'Live demo') :
+        p.type.split(' / ').includes(category.toUpperCase()));
+    const matchesQuery = [p.title, p.description, p.type, ...p.tags].join(' ').toLowerCase().includes(query.trim().toLowerCase());
+    return matchesCategory && matchesQuery;
+  });
   return <div className={light ? 'site light-theme' : 'site'}>
-    <CustomCursor/>
-    <div className="ambient a1"/><div className="ambient a2"/>
     <header className="header">
       <a className="logo" href="#home">Y<span>.</span></a>
       <nav className={menu ? 'nav open' : 'nav'}>
-        { [['About','#about'],['Projects','#projects'],['Skills','#skills'],['Arcade','#arcade'],['Education','#education']].map(([t,h]) => <a key={t} href={h} onClick={() => setMenu(false)}>{t}</a>)}
+        { [['Home','#home'],['Projects','#projects'],['About','#about'],['Skills','#skills'],['Arcade','#arcade'],['Education','#education']].map(([t,h]) => <a key={t} href={h} onClick={() => setMenu(false)}>{t}</a>)}
         <a className="nav-contact" href="mailto:yashas.hk06@gmail.com">Let's talk <ArrowUpRight size={15}/></a>
       </nav>
-      <button className="theme-toggle" onClick={() => setLight(v => !v)} aria-label="Toggle light and dark theme">{light ? <Moon size={17}/> : <Sun size={17}/>}</button>
+      <button className="theme-toggle" onClick={() => setLight(v => !v)} aria-label={light ? 'Switch to dark theme' : 'Switch to light theme'}>{light ? <Moon size={17}/> : <Sun size={17}/>}</button>
       <button className="menu" aria-label="Toggle menu" onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button>
     </header>
     <main>
       <section className="hero section" id="home">
         <div className="hero-inner">
           <div className="availability"><span className="live-dot"/> OPEN TO OPPORTUNITIES</div>
-          <p className="eyebrow">HEY, I'M YASHAS HK <span className="wave">✳</span></p>
-          <h1>Building digital<br/>experiences that<br/><span className="gradient-text">make an impact.</span></h1>
-          <p className="hero-copy">Aspiring Software Engineer crafting thoughtful full-stack applications, exploring AI, and turning ideas into useful digital experiences.</p>
+          <p className="eyebrow">YASHAS HK / SOFTWARE ENGINEERING STUDENT</p>
+          <h1>Learning by<br/><span className="gradient-text">building.</span></h1>
+          <p className="hero-copy">I'm a Computer Science student in Bengaluru. I build web applications using React, Node.js and JavaScript, and explore practical uses of AI. Here's a collection of my projects and experiments.</p>
           <div className="hero-actions"><a className="primary" href="#projects">Explore my work <ArrowUpRight size={18}/></a><a className="secondary" href="./resume.pdf" download="Yashas_HK_CV.pdf"><Download size={17}/> Download CV</a></div>
           <div className="hero-footer">
             <div className="socials"><a href="https://github.com/YashasHK-06" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={19}/></a><a href="https://www.linkedin.com/search/results/people/?keywords=Yashas%20HK" target="_blank" rel="noreferrer" aria-label="Search LinkedIn for Yashas HK"><Linkedin size={19}/></a><a href="mailto:yashas.hk06@gmail.com" aria-label="Email"><Mail size={19}/></a></div>
             <a className="scroll" href="#about">SCROLL TO EXPLORE <ArrowDown size={15}/></a>
           </div>
         </div>
-        <div className="hero-art" aria-hidden="true"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="art-core"><span>&lt;/&gt;</span></div><div className="float-tag tag-one"><Sparkles size={16}/> AI-POWERED</div><div className="float-tag tag-two"><Code2 size={16}/> FULL-STACK</div><div className="art-glow"/></div>
-        <div className="blr-clock"><div className="clock-heading"><span className="live-dot"/> LIVE LOCAL TIME</div><div className="clock-time"><Clock3 size={17}/>{clock.time}</div><div className="clock-date">{clock.date}</div><div className="clock-place"><MapPin size={13}/> BENGALURU, INDIA · IST</div></div>
+        <aside className="hero-dashboard" aria-label="Portfolio overview">
+          <span className="dashboard-kicker">PORTFOLIO OVERVIEW</span>
+          <p className="dashboard-title">A little about<br/>what I do.</p>
+          <div className="dashboard-meta">
+            <div><strong>{projects.length}</strong><small>Projects showcased</small></div>
+            <div><strong>2027</strong><small>Expected graduation</small></div>
+          </div>
+          <a className="dashboard-feature" href="#projects"><span><small>Featured project</small><strong>QueueFlow — Queue Management</strong></span><ArrowUpRight size={20}/></a>
+          <div className="blr-clock"><div className="clock-heading"><span className="live-dot"/> LIVE LOCAL TIME</div><div className="clock-time"><Clock3 size={17}/>{clock.time}</div><div className="clock-date">{clock.date}</div><div className="clock-place"><MapPin size={13}/> BENGALURU, INDIA · IST</div></div>
+        </aside>
       </section>
 
       <section id="about" className="section about">
@@ -308,8 +329,38 @@ function App() {
       </section>
 
       <section id="projects" className="section projects">
-        <div className="section-heading"><span className="section-number">02 / COMPLETED PROJECTS</span><div className="heading-line"><h2>Things I've <span className="gradient-text">built.</span></h2><div className="project-count"><strong>12+</strong><span>COMPLETED PROJECTS</span></div></div><p>Selected projects, live demos, and source code. More experiments and repositories live on GitHub.</p></div>
-        <div className="project-grid">{projects.map(p => <article className={'project-card ' + p.tone} key={p.num}><div className="project-visual"><div className="visual-grid"/><div className="visual-orb"/><span className="project-symbol">{p.icon}</span><span className="visual-label">PROJECT / {p.num}</span></div><div className="project-content"><span className="project-type">{p.type}</span><h3>{p.title}</h3><p>{p.description}</p><div className="tags">{p.tags.map(t => <span key={t}>{t}</span>)}</div><div className="project-detail">{p.details}</div>{p.links && <div style={{ display: 'flex', flexWrap: 'wrap', columnGap: 18 }}>{p.links.map(([label, url]) => <a className="text-link" key={url} href={url} target="_blank" rel="noreferrer" aria-label={p.title + ': ' + label}>{label} <ArrowUpRight size={14}/></a>)}</div>}</div></article>)}</div>
+        <div className="section-heading">
+          <span className="section-number">02 / PROJECTS</span>
+          <div className="heading-line"><h2>Selected <span className="gradient-text">work.</span></h2><div className="project-count"><strong>{projects.length}</strong><span>PROJECTS SHOWCASED</span></div></div>
+          <p>Explore my applications, experiments and their source code.</p>
+        </div>
+        <div className="project-toolbar">
+          <div className="project-filters" role="group" aria-label="Filter projects">
+            {filters.map(item => <button type="button" key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}
+          </div>
+          <div className="project-controls">
+            <input className="project-search" type="search" aria-label="Search projects" placeholder="Search projects..." value={query} onChange={e => setQuery(e.target.value)}/>
+            <div className="view-switch" role="group" aria-label="Project layout">
+              <button type="button" aria-pressed={view === 'grid'} onClick={() => setView('grid')}><LayoutGrid size={15}/> Grid</button>
+              <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')}><List size={15}/> List</button>
+            </div>
+          </div>
+        </div>
+        <p className="project-results" aria-live="polite">Showing {visibleProjects.length} of {projects.length} projects</p>
+        {visibleProjects.length ? <div className={'project-grid' + (view === 'list' ? ' list-view' : '')}>
+          {visibleProjects.map(p => {
+            const PreviewIcon = ({'01': Database, '02': Zap, '03': Play, '04': Terminal, '05': List, '06': Layers3, '07': Sparkles, '08': Code2})[p.num] || Code2;
+            return <article className={'project-card ' + p.tone} key={p.num}>
+              <div className="project-visual" aria-hidden="true"><div><span className="visual-label">PROJECT / {p.num}</span><span className="preview-title">{p.title}</span></div><PreviewIcon size={48}/></div>
+              <div className="project-content">
+                <span className="project-type">{p.type}</span><h3>{p.title}</h3><p>{p.description}</p>
+                <div className="tags">{p.tags.map(t => <span key={t}>{t}</span>)}</div>
+                <div className="project-detail">{p.details}</div>
+                {p.links && <div className="project-links">{p.links.map(([label, url]) => <a className={'text-link' + (label === 'Live demo' ? ' demo-link' : '')} key={url} href={url} target="_blank" rel="noreferrer" aria-label={p.title + ': ' + label}>{label} <ArrowUpRight size={14}/></a>)}</div>}
+              </div>
+            </article>;
+          })}
+        </div> : <p className="empty-projects">No projects match your search. <button type="button" onClick={() => { setQuery(''); setCategory('All'); }}>Clear filters</button></p>}
         <div className="github-cta">Explore more of my work and repositories. <a href="https://github.com/YashasHK-06?tab=repositories" target="_blank" rel="noreferrer">View all repositories <ArrowUpRight size={16}/></a></div>
       </section>
 
