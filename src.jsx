@@ -258,7 +258,27 @@ function Games() {
   </section>;
 }
 
+const pages = [['Home', 'home'], ['Projects', 'projects'], ['About', 'about'], ['Skills', 'skills'], ['Arcade', 'arcade'], ['Education', 'education'], ['Contact', 'contact']];
+const pageNames = Object.fromEntries(pages.map(([name, route]) => [route, name]));
+function readPage() {
+  const route = window.location.hash.replace(/^#\/?/, '').split('/')[0];
+  return Object.prototype.hasOwnProperty.call(pageNames, route) ? route : 'home';
+}
+
 function App() {
+  const [page, setPage] = useState(readPage);
+  const mainRef = useRef(null);
+  useEffect(() => {
+    const navigate = () => setPage(readPage());
+    window.addEventListener('hashchange', navigate);
+    return () => window.removeEventListener('hashchange', navigate);
+  }, []);
+  useEffect(() => {
+    document.title = page === 'home' ? 'Yashas HK | Software Engineer' : pageNames[page] + ' | Yashas HK';
+    setMenu(false);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    mainRef.current?.focus({ preventScroll: true });
+  }, [page]);
   const [menu, setMenu] = useState(false);
   const [light, setLight] = useState(true);
   const [category, setCategory] = useState('All');
@@ -279,25 +299,26 @@ function App() {
   });
   return <div className={light ? 'site light-theme' : 'site'}>
     <header className="header">
-      <a className="logo" href="#home">Y<span>.</span></a>
+      <a className="logo" href="#/home">Y<span>.</span></a>
       <nav className={menu ? 'nav open' : 'nav'}>
-        { [['Home','#home'],['Projects','#projects'],['About','#about'],['Skills','#skills'],['Arcade','#arcade'],['Education','#education']].map(([t,h]) => <a key={t} href={h} onClick={() => setMenu(false)}>{t}</a>)}
-        <a className="nav-contact" href="mailto:yashas.hk06@gmail.com">Let's talk <ArrowUpRight size={15}/></a>
+        {pages.filter(([, route]) => route !== 'contact').map(([name, route]) => <a key={route} href={'#/' + route} aria-current={page === route ? 'page' : undefined} onClick={() => setMenu(false)}>{name}</a>)}
+        <a className="nav-contact" href="#/contact" aria-current={page === 'contact' ? 'page' : undefined}>Let's talk <ArrowUpRight size={15}/></a>
       </nav>
       <button className="theme-toggle" onClick={() => setLight(v => !v)} aria-label={light ? 'Switch to dark theme' : 'Switch to light theme'}>{light ? <Moon size={17}/> : <Sun size={17}/>}</button>
-      <button className="menu" aria-label="Toggle menu" onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button>
+      <button className="menu" aria-label="Toggle menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button>
     </header>
-    <main>
+    <main ref={mainRef} tabIndex={-1} style={{ outline: 'none' }}>
+      {page === 'home' ? <>
       <section className="hero section" id="home">
         <div className="hero-inner">
           <div className="availability"><span className="live-dot"/> OPEN TO OPPORTUNITIES</div>
           <p className="eyebrow">YASHAS HK / SOFTWARE ENGINEERING STUDENT</p>
           <h1>Learning by<br/><span className="gradient-text">building.</span></h1>
           <p className="hero-copy">I'm a Computer Science student in Bengaluru. I build web applications using React, Node.js and JavaScript, and explore practical uses of AI. Here's a collection of my projects and experiments.</p>
-          <div className="hero-actions"><a className="primary" href="#projects">Explore my work <ArrowUpRight size={18}/></a><a className="secondary" href="./resume.pdf" download="Yashas_HK_CV.pdf"><Download size={17}/> Download CV</a></div>
+          <div className="hero-actions"><a className="primary" href="#/projects">Explore my work <ArrowUpRight size={18}/></a><a className="secondary" href="./resume.pdf" download="Yashas_HK_CV.pdf"><Download size={17}/> Download CV</a></div>
           <div className="hero-footer">
             <div className="socials"><a href="https://github.com/YashasHK-06" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={19}/></a><a href="https://www.linkedin.com/search/results/people/?keywords=Yashas%20HK" target="_blank" rel="noreferrer" aria-label="Search LinkedIn for Yashas HK"><Linkedin size={19}/></a><a href="mailto:yashas.hk06@gmail.com" aria-label="Email"><Mail size={19}/></a></div>
-            <a className="scroll" href="#about">SCROLL TO EXPLORE <ArrowDown size={15}/></a>
+            <a className="scroll" href="#/about">MORE ABOUT ME <ArrowRight size={15}/></a>
           </div>
         </div>
         <aside className="hero-dashboard" aria-label="Portfolio overview">
@@ -307,25 +328,44 @@ function App() {
             <div><strong>{projects.length}</strong><small>Projects showcased</small></div>
             <div><strong>2027</strong><small>Expected graduation</small></div>
           </div>
-          <a className="dashboard-feature" href="#projects"><span><small>Featured project</small><strong>QueueFlow — Queue Management</strong></span><ArrowUpRight size={20}/></a>
+          <a className="dashboard-feature" href="#/projects"><span><small>Featured project</small><strong>QueueFlow — Queue Management</strong></span><ArrowUpRight size={20}/></a>
           <div className="blr-clock"><div className="clock-heading"><span className="live-dot"/> LIVE LOCAL TIME</div><div className="clock-time"><Clock3 size={17}/>{clock.time}</div><div className="clock-date">{clock.date}</div><div className="clock-place"><MapPin size={13}/> BENGALURU, INDIA · IST</div></div>
         </aside>
       </section>
-
-      <section id="about" className="section about">
+      <div className="home-shortcuts">
+        {[
+          ['projects', 'Projects', 'Explore my work', Layers3],
+          ['skills', 'Skills', 'My technical toolkit', Code2],
+          ['education', 'Education', 'Academic background', GraduationCap],
+          ['arcade', 'Arcade', 'Play a few games', Gamepad2]
+        ].map(([route, title, subtitle, Icon]) => <a className="home-shortcut" key={route} href={'#/' + route}><Icon size={21}/><span><strong>{title}</strong><small>{subtitle}</small></span><ArrowUpRight size={15}/></a>)}
+      </div>
+      </> : <div className="page-shell">
+      <nav className="page-breadcrumb" aria-label="Breadcrumb"><a href="#/home">Home</a><span aria-hidden="true">/</span><span aria-current="page">{pageNames[page]}</span></nav>
+      {page === 'about' && <section id="about" className="section about">
         <div className="section-heading"><span className="section-number">01 / ABOUT</span><h2>Curious mind.<br/><span className="muted">Builder at heart.</span></h2></div>
         <div className="about-grid">
           <div className="about-main"><p>I'm <strong>Yashas HK</strong>, a Computer Science student at <strong>Bangalore Institute of Technology</strong>, graduating in 2027. I love turning ideas into functional, polished products.</p><p>My focus is on building responsive full-stack web applications, integrating APIs and databases, and experimenting with AI to solve real problems. From Java and Python to React, Node.js, and MongoDB, I enjoy learning by building.</p><a className="text-link cv-link" href="./resume.pdf" download="Yashas_HK_CV.pdf"><Download size={17}/> Download my CV <ArrowUpRight size={15}/></a></div>
           <div className="about-stats"><div><strong>12<span>+</span></strong><small>PROJECTS COMPLETED</small></div><div><strong>2027</strong><small>EXPECTED GRADUATION</small></div><div className="location"><MapPin size={17}/> Bengaluru, India</div></div>
         </div>
-      </section>
+      </section>}
 
-      <section id="projects" className="section projects">
+      {page === 'projects' && <section id="projects" className="section projects">
         <div className="section-heading">
           <span className="section-number">02 / PROJECTS</span>
-          <div className="heading-line"><h2>Selected <span className="gradient-text">work.</span></h2><div className="project-count"><strong>{projects.length}</strong><span>PROJECTS SHOWCASED</span></div></div>
-          <p>Explore my applications, experiments and their source code.</p>
+          <div className="heading-line"><h2>Project <span className="gradient-text">workspace.</span></h2><div className="project-count"><strong>{projects.length}</strong><span>PROJECTS SHOWCASED</span></div></div>
+          <p>Browse my applications, filter by technology or category, and open live demos.</p>
         </div>
+        <div className="project-portal">
+          <aside className="portal-sidebar" aria-label="Project profile">
+            <div className="portal-identity"><div className="portal-avatar" aria-hidden="true">YH</div><h3>Yashas HK</h3><p className="portal-handle">@YashasHK-06</p></div>
+            <p className="portal-label">Showcase overview</p>
+            <div className="portal-stat"><span>Projects</span><strong>{projects.length}</strong></div>
+            <div className="portal-stat"><span>Live demos</span><strong>{projects.filter(p => p.links?.some(([label]) => label === 'Live demo')).length}</strong></div>
+            <div className="portal-stat"><span>Full-stack</span><strong>{projects.filter(p => p.type.includes('FULL-STACK')).length}</strong></div>
+            <a className="portal-profile" href="https://github.com/YashasHK-06" target="_blank" rel="noreferrer"><Github size={16}/> GitHub profile <ArrowUpRight size={13}/></a>
+          </aside>
+          <div className="portal-main">
         <div className="project-toolbar">
           <div className="project-filters" role="group" aria-label="Filter projects">
             {filters.map(item => <button type="button" key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}
@@ -353,25 +393,27 @@ function App() {
             </article>;
           })}
         </div> : <p className="empty-projects">No projects match your search. <button type="button" onClick={() => { setQuery(''); setCategory('All'); }}>Clear filters</button></p>}
-        <div className="github-cta">Explore more of my work and repositories. <a href="https://github.com/YashasHK-06?tab=repositories" target="_blank" rel="noreferrer">View all repositories <ArrowUpRight size={16}/></a></div>
-      </section>
+          </div>
+        </div>
+      </section>}
 
-      <section id="skills" className="section skills">
+      {page === 'skills' && <section id="skills" className="section skills">
         <div className="section-heading"><span className="section-number">03 / MY TOOLKIT</span><h2>Tools of the <span className="gradient-text">trade.</span></h2><p>Technologies I use to bring ideas to life.</p></div>
         <div className="skills-grid">{groups.map(g => { const Icon = g.icon; return <div className="skill-card" key={g.title}><div className="skill-icon"><Icon/></div><h3>{g.title}</h3><div className="skill-list">{g.items.map(item => <span key={item}>{item}</span>)}</div></div>; })}</div>
-      </section>
+      </section>}
 
-      <Games/>
+      {page === 'arcade' && <Games/>}
 
-      <section id="education" className="section education">
+      {page === 'education' && <section id="education" className="section education">
         <div className="section-heading"><span className="section-number">06 / BACKGROUND</span><h2>Always <span className="gradient-text">learning.</span></h2></div>
         <div className="education-card"><div className="edu-icon"><GraduationCap size={27}/></div><div><span className="project-type">EDUCATION</span><h3>Bachelor's in Computer Science</h3><p>Bangalore Institute of Technology</p></div><span className="edu-year">EXPECTED 2027</span></div>
         <div className="interest-line"><span>BEYOND THE CODE</span><p>Gym <b>✳</b> Gaming <b>✳</b> Music</p></div>
-      </section>
+      </section>}
 
-      <section className="section contact" id="contact"><span className="section-number">07 / LET'S CONNECT</span><div className="contact-inner"><div className="availability"><span className="live-dot"/> OPEN TO OPPORTUNITIES</div><h2>Have something<br/><span className="gradient-text">in mind?</span></h2><p>Whether it's a project, an opportunity, or just a conversation about tech, my inbox is open.</p><a className="contact-button" href="mailto:yashas.hk06@gmail.com">Say hello <ArrowUpRight size={24}/></a></div></section>
+      {page === 'contact' && <section className="section contact" id="contact"><span className="section-number">07 / LET'S CONNECT</span><div className="contact-inner"><div className="availability"><span className="live-dot"/> OPEN TO OPPORTUNITIES</div><h2>Have something<br/><span className="gradient-text">in mind?</span></h2><p>Whether it's a project, an opportunity, or just a conversation about tech, my inbox is open.</p><a className="contact-button" href="mailto:yashas.hk06@gmail.com">Say hello <ArrowUpRight size={24}/></a></div></section>}
+      </div>}
     </main>
-    <footer><a className="logo" href="#home">Y<span>.</span></a><span>© {new Date().getFullYear()} Yashas HK · Built with curiosity.</span><div><a href="https://github.com/YashasHK-06" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="mailto:yashas.hk06@gmail.com">EMAIL ↗</a><a href="#home">BACK TO TOP ↑</a></div></footer>
+    <footer><a className="logo" href="#/home">Y<span>.</span></a><span>© {new Date().getFullYear()} Yashas HK · Built with curiosity.</span><div><a href="https://github.com/YashasHK-06" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="mailto:yashas.hk06@gmail.com">EMAIL ↗</a><a href="#/home">HOME ↗</a></div></footer>
   </div>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
