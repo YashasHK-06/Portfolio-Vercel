@@ -315,7 +315,7 @@ function App() {
           <p className="hero-copy">I'm a Computer Science student in Bengaluru. I build web applications using React, Node.js and JavaScript, and explore practical uses of AI. Here's a collection of my projects and experiments.</p>
           <div className="hero-actions"><a className="primary" href="#/projects">Explore my work <ArrowUpRight size={18}/></a><a className="secondary" href="./resume.pdf" download="Yashas_HK_CV.pdf"><Download size={17}/> Download CV</a></div>
           <div className="hero-footer">
-            <div className="socials"><a href="https://github.com/YashasHK-06" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={19}/></a><a href="https://www.linkedin.com/search/results/people/?keywords=Yashas%20HK" target="_blank" rel="noreferrer" aria-label="Search LinkedIn for Yashas HK"><Linkedin size={19}/></a><a href="mailto:yashas.hk06@gmail.com" aria-label="Email"><Mail size={19}/></a></div>
+            <div className="socials"><a href="https://github.com/YashasHK-06" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={19}/></a><a href="https://www.linkedin.com/search/results/people/?keywords=Yashas%20HK" target="_blank" rel="noreferrer" aria-label="Search LinkedIn for Yashas HK"><Linkedin size={19}/></a><a href="https://leetcode.com/u/Yashas_H_K/" target="_blank" rel="noreferrer" aria-label="LeetCode profile" title="LeetCode"><Code2 size={19}/></a><a href="mailto:yashas.hk06@gmail.com" aria-label="Email"><Mail size={19}/></a></div>
             <a className="scroll" href="#/about">MORE ABOUT ME <ArrowRight size={15}/></a>
           </div>
         </div>
@@ -398,6 +398,10 @@ function App() {
       {page === 'skills' && <section id="skills" className="section skills">
         <div className="section-heading"><span className="section-number">03 / MY TOOLKIT</span><h2>Tools of the <span className="gradient-text">trade.</span></h2><p>Technologies I use to bring ideas to life.</p></div>
         <div className="skills-grid">{groups.map(g => { const Icon = g.icon; return <div className="skill-card" key={g.title}><div className="skill-icon"><Icon/></div><h3>{g.title}</h3><div className="skill-list">{g.items.map(item => <span key={item}>{item}</span>)}</div></div>; })}</div>
+        <article className="education-card" style={{marginTop: 24}}>
+          <div className="edu-icon"><Code2 size={27}/></div>
+          <div className="education-record"><span className="project-type">PROBLEM SOLVING</span><h3>LeetCode</h3><p>Practicing data structures and algorithms in Java.</p><a className="text-link" href="https://leetcode.com/u/Yashas_H_K/" target="_blank" rel="noreferrer">Yashas_H_K · View profile <ArrowUpRight size={15}/></a></div>
+        </article>
       </section>}
 
       {page === 'arcade' && <Games/>}
@@ -415,7 +419,7 @@ function App() {
       {page === 'contact' && <section className="section contact" id="contact"><span className="section-number">07 / LET'S CONNECT</span><div className="contact-inner"><div className="availability"><span className="live-dot"/> OPEN TO OPPORTUNITIES</div><h2>Have something<br/><span className="gradient-text">in mind?</span></h2><p>Whether it's a project, an opportunity, or just a conversation about tech, my inbox is open.</p><a className="contact-button" href="mailto:yashas.hk06@gmail.com">Say hello <ArrowUpRight size={24}/></a></div></section>}
       </div>}
     </main>
-    <footer><a className="logo" href="#/home">Y<span>.</span></a><div><a href="https://github.com/YashasHK-06" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="mailto:yashas.hk06@gmail.com">EMAIL ↗</a><a href="#/home">HOME ↗</a></div></footer>
+    <footer><a className="logo" href="#/home">Y<span>.</span></a><div><a href="https://github.com/YashasHK-06" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://leetcode.com/u/Yashas_H_K/" target="_blank" rel="noreferrer">LEETCODE ↗</a><a href="mailto:yashas.hk06@gmail.com">EMAIL ↗</a><a href="#/home">HOME ↗</a></div></footer>
   </div>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
