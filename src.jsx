@@ -14,7 +14,7 @@ const projects = [
     description: 'A team project exploring AI-based examination monitoring to support academic integrity.',
     tags: ['AI Detection', 'Database Management', 'Team Leadership'],
     icon: '◎', tone: 'teal',
-    details: 'First prize at college project expo · My role: database management and leading the team'
+    details: 'My role: database management and team leadership · First prize at college project expo'
   },
   {
     num: '01', title: 'SEO Rank Tracker', type: 'FULL-STACK / AI',
@@ -424,7 +424,7 @@ function App() {
   const clock = useBengaluruClock();
   const filters = ['All', 'Full-stack', 'Frontend', 'AI', 'Live demos'];
   const orderedProjects = [...projects].sort((a, b) => {
-    const order = ['08', '05', '01', '06', '03', '04', '07', '02'];
+    const order = ['05', '01', '08', '06', '03', '04', '07', '02'];
     return order.indexOf(a.num) - order.indexOf(b.num);
   });
   const visibleProjects = orderedProjects.filter(p => {
@@ -486,13 +486,13 @@ function App() {
             <a className="text-link cv-link" href="./resume.pdf" download="Yashas_HK_CV.pdf"><Download size={17}/> Download my CV <ArrowUpRight size={15}/></a>
           </article>
           <article className="profile-achievement">
-            <div className="profile-label"><Trophy size={15}/> Featured achievement</div>
-            <div className="profile-award"><span className="award-mark"><Trophy size={29}/></span><div><strong>1st prize</strong><small>College project expo</small></div></div>
-            <h3>AI Examination Monitoring System</h3>
-            <p>Our team developed an AI-based examination monitoring project and won first prize at our college project expo.</p>
-            <div className="profile-role"><Database size={18}/><div><strong>Database management</strong><small>My main responsibility was managing the project's database.</small></div></div>
-            <div className="profile-role"><Layers3 size={18}/><div><strong>Team leadership</strong><small>I led the team and coordinated our work toward the project goal.</small></div></div>
-            <a className="text-link" href="#/projects">Explore the project <ArrowUpRight size={15}/></a>
+            <div className="profile-label"><Layers3 size={15}/> College &amp; collaboration</div>
+            <h3>Learning with a team.</h3>
+            <p>Alongside coursework and personal projects, I enjoy collaborating on practical software ideas and learning from the people I work with.</p>
+            <div className="profile-role"><Database size={18}/><div><strong>Database management</strong><small>Worked primarily on the database for our AI Examination Monitoring System.</small></div></div>
+            <div className="profile-role"><Layers3 size={18}/><div><strong>Team collaboration</strong><small>Led the project team and coordinated our work.</small></div></div>
+            <div className="profile-role"><Trophy size={18}/><div><strong>College project expo</strong><small>Our examination monitoring project received first prize.</small></div></div>
+            <a className="text-link" href="#/projects">Explore my projects <ArrowUpRight size={15}/></a>
           </article>
         </div>
         <div className="profile-focus-grid">
