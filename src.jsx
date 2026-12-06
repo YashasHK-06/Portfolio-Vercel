@@ -349,7 +349,8 @@ function CommandBar() {
   const [error,setError]=useState(false);
   const inputRef=useRef(null);
   const boxRef=useRef(null);
-  const term=value.trim().toLowerCase().replace(/^\\//,'');
+  const input=value.trim().toLowerCase();
+  const term=input.startsWith('/')?input.slice(1):input;
   const choices=commands.filter(([key,label])=>!term||key.startsWith(term)||label.toLowerCase().includes(term));
   useEffect(()=>{
     const close=e=>{if(boxRef.current&&!boxRef.current.contains(e.target))setOpen(false)};
@@ -367,13 +368,13 @@ function CommandBar() {
     e.preventDefault();
     const exact=commands.find(([key])=>key===term);
     if(exact){run(exact[0]);return;}
-    if(choices.length&&choices[active]){run(choices[active][0]);return;}
+    if(term && choices.length&&choices[active]){run(choices[active][0]);return;}
     setError(true);setOpen(true);
   };
   return <div className="command-box" ref={boxRef}>
-    <div className="command-title"><Terminal size={16}/><span>Quick navigation</span><kbd>Ctrl K</kbd></div>
+    <div className="command-title"><Terminal size={16}/><span>Command console</span><kbd>Ctrl K</kbd></div>
     <form className="command-form" onSubmit={submit}>
-      <span className="command-prompt" aria-hidden="true">›</span>
+      <span className="command-prompt" aria-hidden="true">&gt;_</span>
       <input ref={inputRef} value={value} placeholder="/projects" aria-label="Navigation command" role="combobox" aria-autocomplete="list" aria-expanded={open} aria-controls="command-options" aria-activedescendant={open&&choices[active]?'command-'+choices[active][0]:undefined} autoComplete="off" spellCheck={false}
         onFocus={()=>setOpen(true)} onChange={e=>{setValue(e.target.value);setOpen(true);setActive(0);setError(false)}}
         onKeyDown={e=>{if(e.key==='Escape'){setOpen(false);setError(false)}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();setOpen(true);setActive(i=>Math.max(0,Math.min(choices.length-1,i+(e.key==='ArrowDown'?1:-1))))}}}/>
