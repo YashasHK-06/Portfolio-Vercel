@@ -347,3 +347,30 @@ body,.site{cursor:auto}
 .site .hero h1{text-transform:uppercase;font-size:clamp(48px,6.2vw,90px);letter-spacing:-.035em}
 @media(max-width:1050px){.site .hero h1{font-size:clamp(40px,5.8vw,72px)}}
 @media(max-width:700px){.site .hero h1{font-size:clamp(36px,8.3vw,64px)}}
+
+
+/* Developer profile */
+.site .about-profile{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.site .profile-intro,.site .profile-achievement,.site .profile-focus{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:clamp(20px,3vw,34px)}
+.site .profile-label{display:flex;align-items:center;gap:8px;font:600 11px ui-monospace,monospace;letter-spacing:.055em;color:var(--accent);text-transform:uppercase;margin:0 0 16px}
+.site .profile-label svg{flex-shrink:0}
+.site .profile-intro h3,.site .profile-achievement h3{font-family:'Newsreader',Georgia,serif;font-size:clamp(26px,3vw,38px);font-weight:500;letter-spacing:-.025em;line-height:1.12;margin:0 0 15px}
+.site .profile-intro p,.site .profile-achievement p,.site .profile-focus p{font-size:14px;line-height:1.7;color:var(--sub);margin:0 0 16px}
+.site .profile-meta{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.site .profile-meta span{display:flex;gap:6px;align-items:center;font-size:11px;padding:7px 10px;background:var(--wash);border-radius:5px;color:var(--ink)}
+.site .profile-achievement{position:relative;overflow:hidden;display:flex;flex-direction:column}
+.site .profile-achievement .profile-award{display:flex;align-items:center;gap:14px;margin:4px 0 20px}
+.site .profile-award .award-mark{display:grid;place-items:center;width:57px;height:57px;flex-shrink:0;background:var(--wash);color:var(--accent);border:1px solid var(--border);border-radius:9px}
+.site .profile-award strong{font-family:'Newsreader',Georgia,serif;font-size:37px;font-weight:500;line-height:1;color:var(--ink)}
+.site .profile-award small{display:block;font-size:11px;color:var(--sub);margin-top:4px}
+.site .profile-achievement .text-link{margin-top:auto;align-self:flex-start}
+.site .profile-role{border-top:1px solid var(--border);padding:12px 0;display:flex;gap:10px;align-items:flex-start}
+.site .profile-role svg{flex-shrink:0;color:var(--accent);margin-top:2px}
+.site .profile-role strong{font-size:13px;color:var(--ink);display:block;margin-bottom:3px}
+.site .profile-role small{font-size:12px;color:var(--sub);line-height:1.5}
+.site .profile-focus-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.site .profile-focus{padding:22px}
+.site .profile-focus h3{font-size:17px;margin:0 0 10px}
+.site .profile-focus p{font-size:13px;margin-bottom:0}
+.site .profile-focus .profile-label{margin-bottom:12px}
+@media(max-width:850px){.site .about-profile{grid-template-columns:1fr}.site .profile-focus-grid{grid-template-columns:1fr;gap:12px}}
