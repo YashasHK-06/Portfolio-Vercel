@@ -1,6 +1,6 @@
 const githubUrl = 'https://github.com/users/YashasHK-06/contributions';
 const leetcodeUrl = 'https://leetcode.com/graphql';
-const query = 'query { matchedUser(username:"Yashas_H_K") { userCalendar { submissionCalendar totalActiveDays streak } } }';
+const query = 'query { matchedUser(username:"Yashas_H_K") { userCalendar { submissionCalendar totalActiveDays streak } submitStatsGlobal { acSubmissionNum { difficulty count } } } allQuestionsCount { difficulty count } }';
 const headers = { 'User-Agent': 'PortfolioActivity/1.0', Accept: 'text/html,application/json' };
 const iso = date => date.toISOString().slice(0,10);
 const attr = (tag, key) => tag.match(new RegExp('\\b' + key + '=["\\\']([^"\\\']+)["\\\']', 'i'))?.[1];
@@ -32,7 +32,14 @@ async function leetcodeActivity() {
   const url = leetcodeUrl + '?query=' + encodeURIComponent(query);
   const response = await fetch(url, { headers: { ...headers, Accept: 'application/json' }, signal: AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error('LeetCode unavailable');
-  const data = (await response.json()).data?.matchedUser?.userCalendar;
+  const result = (await response.json()).data;
+  const data = result?.matchedUser?.userCalendar;
+  const solved = {};
+  for (const difficulty of ['All','Easy','Medium','Hard']) {
+    const count = result?.matchedUser?.submitStatsGlobal?.acSubmissionNum?.find(x => x.difficulty === difficulty)?.count;
+    const total = result?.allQuestionsCount?.find(x => x.difficulty === difficulty)?.count;
+    if (Number.isInteger(count) && Number.isInteger(total) && count >= 0 && total >= count) solved[difficulty] = { count, total };
+  }
   if (typeof data?.submissionCalendar !== 'string') throw new Error('LeetCode calendar unavailable');
   const raw = JSON.parse(data.submissionCalendar);
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('Invalid calendar');
@@ -45,7 +52,7 @@ async function leetcodeActivity() {
     if (!Number.isFinite(d.getTime()) || !Number.isInteger(count) || count < 0) continue;
     days[iso(d)] = { count, level: count === 0 ? 0 : count < 3 ? 1 : count < 6 ? 2 : count < 10 ? 3 : 4 };
   }
-  return { days, from: iso(start), to: iso(today), updatedAt: today.toISOString(), sparse: true };
+  return { days, from: iso(start), to: iso(today), updatedAt: today.toISOString(), sparse: true, solved: Object.keys(solved).length === 4 ? solved : null };
 }
 
 export default async function handler(req, res) {
