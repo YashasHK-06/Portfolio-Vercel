@@ -156,3 +156,47 @@ body,.site{cursor:auto}
   .site .project-content{padding:22px}
   .site .contact{max-width:calc(100% - 32px)}
 }
+
+
+/* Page navigation and project workspace */
+.site{display:flex;flex-direction:column}
+.site>main{flex:1;min-width:0}
+.site>footer{width:100%;margin-top:auto}
+.site .header{width:100%}
+.site .nav>a[aria-current="page"]{color:var(--accent);font-weight:800;text-decoration:underline;text-underline-offset:6px}
+.site .page-shell{max-width:1420px;margin:auto;padding:25px clamp(24px,5vw,76px) 0}
+.site .page-breadcrumb{display:flex;align-items:center;gap:10px;color:var(--sub);font-size:12px;font-weight:600}
+.site .page-breadcrumb a{color:var(--accent)}
+.site .page-shell .section{padding-left:0;padding-right:0}
+.site .page-shell .section:not(.hero){padding-top:38px;padding-bottom:70px;border-top:0}
+.site .page-shell .contact{max-width:100%;padding:70px 20px}
+.site .home-shortcuts{max-width:1420px;margin:0 auto;padding:0 clamp(24px,5vw,76px) 64px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.site .home-shortcut{display:flex;align-items:center;gap:12px;padding:18px 15px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink)}
+.site .home-shortcut:hover{border-color:var(--accent)}
+.site .home-shortcut svg{color:var(--accent);flex-shrink:0}
+.site .home-shortcut>span{flex:1;min-width:0}
+.site .home-shortcut strong{display:block;font-size:14px}
+.site .home-shortcut small{font-size:11px;color:var(--sub);display:block;margin-top:4px}
+.site .project-portal{display:grid;grid-template-columns:minmax(210px,245px) minmax(0,1fr);gap:25px;align-items:start}
+.site .portal-sidebar{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px;position:sticky;top:24px}
+.site .portal-avatar{width:52px;height:52px;border-radius:12px;background:var(--wash);color:var(--accent);display:grid;place-items:center;font-family:'Newsreader',Georgia,serif;font-size:28px;margin-bottom:15px}
+.site .portal-sidebar h3{font-size:19px;margin-bottom:5px}
+.site .portal-handle{font-size:12px;color:var(--sub);margin-bottom:20px}
+.site .portal-sidebar .portal-label{font-size:11px;color:var(--sub);letter-spacing:.06em;text-transform:uppercase;font-weight:800;margin:20px 0 10px}
+.site .portal-sidebar .portal-stat{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--sub)}
+.site .portal-stat strong{color:var(--ink);font-size:15px}
+.site .portal-sidebar .portal-profile{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:var(--accent);font-size:12px;font-weight:800}
+.site .portal-main{min-width:0}
+.site .portal-main .project-toolbar{margin-top:0}
+.site .portal-main .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.site .portal-main .project-grid.list-view{grid-template-columns:1fr}
+.site .portal-main .project-card .project-visual{height:130px}
+.site .portal-main .list-view .project-card .project-visual{height:auto;min-height:155px}
+.site .portal-main .preview-title{font-size:clamp(25px,2.5vw,34px)}
+.site .portal-main .project-content h3{font-size:21px}
+.site .portal-main .project-content{padding:22px}
+.site .portal-main .github-cta{justify-content:flex-start}
+@media(min-width:1450px){.site .portal-main .project-grid:not(.list-view){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1050px){.site .project-portal{grid-template-columns:190px minmax(0,1fr);gap:16px}.site .portal-sidebar{padding:16px}.site .home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.site .project-portal{grid-template-columns:1fr}.site .portal-sidebar{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.site .portal-sidebar .portal-identity{grid-column:1/-1}.site .portal-sidebar .portal-label,.site .portal-sidebar .portal-profile{grid-column:1/-1}.site .portal-main .project-grid{grid-template-columns:1fr}.site .portal-main .project-grid.list-view{grid-template-columns:1fr}.site .home-shortcuts{padding-bottom:45px}.site .home-shortcut{padding:14px 10px}}
+@media(max-width:390px){.site .home-shortcuts{grid-template-columns:1fr}}
