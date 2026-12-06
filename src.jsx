@@ -282,7 +282,6 @@ function App() {
   const [menu, setMenu] = useState(false);
   const [light, setLight] = useState(true);
   const [category, setCategory] = useState('All');
-  const [query, setQuery] = useState('');
   const [view, setView] = useState('grid');
   const clock = useBengaluruClock();
   const filters = ['All', 'Full-stack', 'Frontend', 'AI', 'Live demos'];
@@ -294,8 +293,7 @@ function App() {
     const matchesCategory = category === 'All' ||
       (category === 'Live demos' ? p.links?.some(([label]) => label === 'Live demo') :
         p.type.split(' / ').includes(category.toUpperCase()));
-    const matchesQuery = [p.title, p.description, p.type, ...p.tags].join(' ').toLowerCase().includes(query.trim().toLowerCase());
-    return matchesCategory && matchesQuery;
+    return matchesCategory;
   });
   return <div className={light ? 'site light-theme' : 'site'}>
     <header className="header">
@@ -353,17 +351,19 @@ function App() {
       {page === 'projects' && <section id="projects" className="section projects">
         <div className="section-heading">
           <span className="section-number">02 / PROJECTS</span>
-          <div className="heading-line"><h2>Project <span className="gradient-text">workspace.</span></h2><div className="project-count"><strong>{projects.length}</strong><span>PROJECTS SHOWCASED</span></div></div>
-          <p>Browse my applications, filter by technology or category, and open live demos.</p>
+          <div className="heading-line"><h2>Project <span className="gradient-text">workspace.</span></h2></div>
+          <p>Browse my applications by category and explore their live demos.</p>
         </div>
         <div className="project-portal">
           <aside className="portal-sidebar" aria-label="Project profile">
-            <div className="portal-identity"><div className="portal-avatar" aria-hidden="true">YH</div><h3>Yashas HK</h3><p className="portal-handle">@YashasHK-06</p></div>
-            <p className="portal-label">Showcase overview</p>
-            <div className="portal-stat"><span>Projects</span><strong>{projects.length}</strong></div>
-            <div className="portal-stat"><span>Live demos</span><strong>{projects.filter(p => p.links?.some(([label]) => label === 'Live demo')).length}</strong></div>
-            <div className="portal-stat"><span>Full-stack</span><strong>{projects.filter(p => p.type.includes('FULL-STACK')).length}</strong></div>
-            <a className="portal-profile" href="https://github.com/YashasHK-06" target="_blank" rel="noreferrer"><Github size={16}/> GitHub profile <ArrowUpRight size={13}/></a>
+            <div className="portal-identity"><img className="portal-avatar" src="https://avatars.githubusercontent.com/u/197676148?v=4" alt="GitHub profile photo" width="68" height="68" loading="lazy"/><h3>Yashas HK</h3><p className="portal-handle">@YashasHK-06</p></div>
+            <p className="portal-label">GitHub overview</p>
+            <div className="portal-stat"><span>Public repositories</span><strong>41</strong></div>
+            <p className="portal-label">Selected repositories</p>
+            <div className="portal-repositories">{['QueueManagement', 'SEO-Rank', 'MoodFlix', 'Endloops', 'ChatBot-ReactJS', 'Pokemon-card-generation'].map(name => <a key={name} href={'https://github.com/YashasHK-06/' + name} target="_blank" rel="noreferrer"><Code2 size={14}/>{name}</a>)}</div>
+            <a className="portal-profile" href="https://github.com/YashasHK-06" target="_blank" rel="noreferrer"><Github size={16}/> GitHub overview <ArrowUpRight size={13}/></a>
+            <a className="portal-profile" href="https://github.com/YashasHK-06?tab=repositories" target="_blank" rel="noreferrer">All repositories <ArrowUpRight size={13}/></a>
+            <p className="portal-note">Public repository count checked 7 Dec 2026.</p>
           </aside>
           <div className="portal-main">
         <div className="project-toolbar">
@@ -371,14 +371,12 @@ function App() {
             {filters.map(item => <button type="button" key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}
           </div>
           <div className="project-controls">
-            <input className="project-search" type="search" aria-label="Search projects" placeholder="Search projects..." value={query} onChange={e => setQuery(e.target.value)}/>
             <div className="view-switch" role="group" aria-label="Project layout">
               <button type="button" aria-pressed={view === 'grid'} onClick={() => setView('grid')}><LayoutGrid size={15}/> Grid</button>
               <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')}><List size={15}/> List</button>
             </div>
           </div>
         </div>
-        <p className="project-results" aria-live="polite">Showing {visibleProjects.length} of {projects.length} projects</p>
         {visibleProjects.length ? <div className={'project-grid' + (view === 'list' ? ' list-view' : '')}>
           {visibleProjects.map(p => {
             const PreviewIcon = ({'01': Database, '02': Zap, '03': Play, '04': Terminal, '05': List, '06': Layers3, '07': Sparkles, '08': Code2})[p.num] || Code2;
@@ -392,7 +390,7 @@ function App() {
               </div>
             </article>;
           })}
-        </div> : <p className="empty-projects">No projects match your search. <button type="button" onClick={() => { setQuery(''); setCategory('All'); }}>Clear filters</button></p>}
+        </div> : <p className="empty-projects">No projects in this category. <button type="button" onClick={() => setCategory('All')}>Show all projects</button></p>}
           </div>
         </div>
       </section>}
@@ -406,14 +404,18 @@ function App() {
 
       {page === 'education' && <section id="education" className="section education">
         <div className="section-heading"><span className="section-number">06 / BACKGROUND</span><h2>Always <span className="gradient-text">learning.</span></h2></div>
-        <div className="education-card"><div className="edu-icon"><GraduationCap size={27}/></div><div><span className="project-type">EDUCATION</span><h3>Bachelor's in Computer Science</h3><p>Bangalore Institute of Technology</p></div><span className="edu-year">EXPECTED 2027</span></div>
+        <div className="education-timeline">
+          <article className="education-card"><div className="edu-icon"><GraduationCap size={27}/></div><div className="education-record"><span className="project-type">UNDERGRADUATE</span><h3>Bangalore Institute of Technology</h3><p>BE, Computer Science and Engineering</p><p>Bengaluru, Karnataka</p></div><div className="education-result"><strong>2027</strong><small>Expected graduation</small></div></article>
+          <article className="education-card"><div className="edu-icon"><GraduationCap size={27}/></div><div className="education-record"><span className="project-type">CLASS XII</span><h3>Narayana PU College</h3><p>Karnataka State Board</p></div><div className="education-result"><strong>86%</strong><small>Percentage</small></div></article>
+          <article className="education-card"><div className="edu-icon"><GraduationCap size={27}/></div><div className="education-record"><span className="project-type">CLASS X</span><h3>Santhome Public School</h3><p>ICSE</p></div><div className="education-result"><strong>86%</strong><small>Percentage</small></div></article>
+        </div>
         <div className="interest-line"><span>BEYOND THE CODE</span><p>Gym <b>✳</b> Gaming <b>✳</b> Music</p></div>
       </section>}
 
       {page === 'contact' && <section className="section contact" id="contact"><span className="section-number">07 / LET'S CONNECT</span><div className="contact-inner"><div className="availability"><span className="live-dot"/> OPEN TO OPPORTUNITIES</div><h2>Have something<br/><span className="gradient-text">in mind?</span></h2><p>Whether it's a project, an opportunity, or just a conversation about tech, my inbox is open.</p><a className="contact-button" href="mailto:yashas.hk06@gmail.com">Say hello <ArrowUpRight size={24}/></a></div></section>}
       </div>}
     </main>
-    <footer><a className="logo" href="#/home">Y<span>.</span></a><span>© {new Date().getFullYear()} Yashas HK · Built with curiosity.</span><div><a href="https://github.com/YashasHK-06" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="mailto:yashas.hk06@gmail.com">EMAIL ↗</a><a href="#/home">HOME ↗</a></div></footer>
+    <footer><a className="logo" href="#/home">Y<span>.</span></a><div><a href="https://github.com/YashasHK-06" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="mailto:yashas.hk06@gmail.com">EMAIL ↗</a><a href="#/home">HOME ↗</a></div></footer>
   </div>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
