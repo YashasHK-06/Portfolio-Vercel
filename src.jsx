@@ -10,6 +10,13 @@ import './style.css';
 
 const projects = [
   {
+    num: '08', title: 'AI Examination Monitoring System', type: 'AI',
+    description: 'A team project exploring AI-based examination monitoring to support academic integrity.',
+    tags: ['AI Detection', 'Database Management', 'Team Leadership'],
+    icon: '◎', tone: 'teal',
+    details: 'First prize at college project expo · My role: database management and leading the team'
+  },
+  {
     num: '01', title: 'SEO Rank Tracker', type: 'FULL-STACK / AI',
     description: 'A full-stack SEO platform for automated website audits and Google keyword rank tracking, turning website data into practical recommendations.',
     tags: ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Gemini AI'],
@@ -417,7 +424,7 @@ function App() {
   const clock = useBengaluruClock();
   const filters = ['All', 'Full-stack', 'Frontend', 'AI', 'Live demos'];
   const orderedProjects = [...projects].sort((a, b) => {
-    const order = ['05', '01', '06', '03', '04', '07', '02'];
+    const order = ['08', '05', '01', '06', '03', '04', '07', '02'];
     return order.indexOf(a.num) - order.indexOf(b.num);
   });
   const visibleProjects = orderedProjects.filter(p => {
@@ -468,10 +475,30 @@ function App() {
       <nav className="page-breadcrumb" aria-label="Breadcrumb"><a href="#/home">Home</a><span aria-hidden="true">/</span><span aria-current="page">{pageNames[page] || "404"}</span></nav>
       {page === 'not-found' && <section className="section command-not-found"><span className="section-number">404 / PAGE NOT FOUND</span><h2>Wrong turn.</h2><p className="muted">That page does not exist.</p><a className="text-link" href="#/home">Back to home <ArrowRight size={16}/></a></section>}
       {page === 'about' && <section id="about" className="section about">
-        <div className="section-heading"><span className="section-number">01 / ABOUT</span><h2>Curious mind.<br/><span className="muted">Builder at heart.</span></h2></div>
-        <div className="about-grid">
-          <div className="about-main"><p>I'm <strong>Yashas HK</strong>, a Computer Science student at <strong>Bangalore Institute of Technology</strong>, graduating in 2027. I love turning ideas into functional, polished products.</p><p>My focus is on building responsive full-stack web applications, integrating APIs and databases, and experimenting with AI to solve real problems. From Java and Python to React, Node.js, and MongoDB, I enjoy learning by building.</p><a className="text-link cv-link" href="./resume.pdf" download="Yashas_HK_CV.pdf"><Download size={17}/> Download my CV <ArrowUpRight size={15}/></a></div>
-          <div className="about-stats"><div><strong>12<span>+</span></strong><small>PROJECTS COMPLETED</small></div><div><strong>2027</strong><small>EXPECTED GRADUATION</small></div><div className="location"><MapPin size={17}/> Bengaluru, India</div></div>
+        <div className="section-heading"><span className="section-number">01 / ABOUT</span><h2>Curious mind.<br/><span className="muted">Builder at heart.</span></h2><p>Building useful software, solving problems, and learning with every project.</p></div>
+        <div className="about-profile">
+          <article className="profile-intro">
+            <div className="profile-label"><Terminal size={15}/> Developer profile</div>
+            <h3>Hi, I'm Yashas HK.</h3>
+            <p>I'm a Computer Science and Engineering student at Bangalore Institute of Technology. I enjoy turning ideas into working applications, from responsive interfaces to APIs and databases.</p>
+            <p>I'm currently improving my full-stack development skills, experimenting with AI and practicing data structures and algorithms in Java.</p>
+            <div className="profile-meta"><span><MapPin size={14}/> Bengaluru, India</span><span><GraduationCap size={15}/> Class of 2027</span><span><Code2 size={14}/> CSE student</span></div>
+            <a className="text-link cv-link" href="./resume.pdf" download="Yashas_HK_CV.pdf"><Download size={17}/> Download my CV <ArrowUpRight size={15}/></a>
+          </article>
+          <article className="profile-achievement">
+            <div className="profile-label"><Trophy size={15}/> Featured achievement</div>
+            <div className="profile-award"><span className="award-mark"><Trophy size={29}/></span><div><strong>1st prize</strong><small>College project expo</small></div></div>
+            <h3>AI Examination Monitoring System</h3>
+            <p>Our team developed an AI-based examination monitoring project and won first prize at our college project expo.</p>
+            <div className="profile-role"><Database size={18}/><div><strong>Database management</strong><small>My main responsibility was managing the project's database.</small></div></div>
+            <div className="profile-role"><Layers3 size={18}/><div><strong>Team leadership</strong><small>I led the team and coordinated our work toward the project goal.</small></div></div>
+            <a className="text-link" href="#/projects">Explore the project <ArrowUpRight size={15}/></a>
+          </article>
+        </div>
+        <div className="profile-focus-grid">
+          <article className="profile-focus"><div className="profile-label"><Code2 size={17}/> 01 / Build</div><h3>Full-stack development</h3><p>Creating responsive web applications with React, Node.js, APIs and databases.</p></article>
+          <article className="profile-focus"><div className="profile-label"><Terminal size={17}/> 02 / Solve</div><h3>Problem solving</h3><p>Developing stronger algorithmic thinking through DSA practice in Java.</p></article>
+          <article className="profile-focus"><div className="profile-label"><Sparkles size={17}/> 03 / Explore</div><h3>Applied AI</h3><p>Exploring how AI can be integrated into useful, real-world software.</p></article>
         </div>
       </section>}
 
@@ -506,7 +533,7 @@ function App() {
         </div>
         {visibleProjects.length ? <div className={'project-grid' + (view === 'list' ? ' list-view' : '')}>
           {visibleProjects.map(p => {
-            const PreviewIcon = ({'01': Database, '02': Zap, '03': Play, '04': Terminal, '05': List, '06': Layers3, '07': Sparkles, '08': Code2})[p.num] || Code2;
+            const PreviewIcon = ({'01': Database, '02': Zap, '03': Play, '04': Terminal, '05': List, '06': Layers3, '07': Sparkles, '08': Trophy})[p.num] || Code2;
             return <article className={'project-card ' + p.tone} key={p.num}>
               <div className="project-visual" aria-hidden="true"><div><span className="visual-label">PROJECT / {p.num}</span><span className="preview-title">{p.title}</span></div><PreviewIcon size={48}/></div>
               <div className="project-content">
