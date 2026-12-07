@@ -10,11 +10,11 @@ import './style.css';
 
 const projects = [
   {
-    num: '08', title: 'AI Examination Monitoring System', type: 'AI',
-    description: 'A team project exploring AI-based examination monitoring to support academic integrity.',
+    num: '08', title: 'AI Examination Monitoring System', previewTitle: 'AI Exam Monitor', type: 'AI / COLLEGE PROJECT',
+    description: 'A college team project exploring AI-based examination monitoring to support academic integrity.',
     tags: ['AI Detection', 'Database Management', 'Team Leadership'],
     icon: '◎', tone: 'teal',
-    details: 'My role: database management and team leadership · First prize at college project expo'
+    details: 'My role: database management and team leadership. Our team won first prize at the college project expo.'
   },
   {
     num: '01', title: 'SEO Rank Tracker', type: 'FULL-STACK / AI',
@@ -533,9 +533,9 @@ function App() {
         </div>
         {visibleProjects.length ? <div className={'project-grid' + (view === 'list' ? ' list-view' : '')}>
           {visibleProjects.map(p => {
-            const PreviewIcon = ({'01': Database, '02': Zap, '03': Play, '04': Terminal, '05': List, '06': Layers3, '07': Sparkles, '08': Trophy})[p.num] || Code2;
+            const PreviewIcon = ({'01': Database, '02': Zap, '03': Play, '04': Terminal, '05': List, '06': Layers3, '07': Sparkles, '08': Code2})[p.num] || Code2;
             return <article className={'project-card ' + p.tone} key={p.num}>
-              <div className="project-visual" aria-hidden="true"><div><span className="visual-label">PROJECT / {p.num}</span><span className="preview-title">{p.title}</span></div><PreviewIcon size={48}/></div>
+              <div className="project-visual" aria-hidden="true"><div><span className="visual-label">PROJECT / {p.num}</span><span className="preview-title">{p.previewTitle || p.title}</span></div><PreviewIcon size={48}/></div>
               <div className="project-content">
                 <span className="project-type">{p.type}</span><h3>{p.title}</h3><p>{p.description}</p>
                 <div className="tags">{p.tags.map(t => <span key={t}>{t}</span>)}</div>
